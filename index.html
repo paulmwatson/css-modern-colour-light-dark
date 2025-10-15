@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo: CSS color-scheme, light-dark, oklch color space, relative colours</title>
+  <style>
+    :root {
+      /* follow the user preferences */
+      color-scheme: light dark;
+
+      --text-body-light: #212121;
+      --text-body-dark: #efefef;
+      /* Use light-dark to flip values depending on color-scheme */
+      --text-body: light-dark(var(--text-body-light), var(--text-body-dark));
+
+      --surface-light: #efefef;
+      --surface-dark: #212121;
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+
+      --color-1-light: hsl(219 76 41);
+      --color-1-dark: hsl(357 68 53);
+
+      --color-1: light-dark(var(--color-1-light), var(--color-1-dark));
+      --color-2: light-dark(var(--color-1-dark), var(--color-1-light));
+    }
+
+    html {
+      background-color: var(--surface);
+      color: var(--text-body);
+      transition: background-color 1s ease, color 1s ease;
+      line-height: 2rem;
+    }
+
+    /* if user picks a dark theme */
+    html:has(#dark:checked) {
+      color-scheme: dark;
+    }
+
+    .hero {
+      /* won't be impacted by theme changes */
+      color-scheme: dark;
+      background: linear-gradient(in oklch 90deg, var(--color-1), var(--color-2));
+      color: var(--text-body);
+      height: 33vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    code {
+      background-color: hsl(from var(--color-1) h s l / 75%);
+      color: rgb(from var(--text-body-dark) r g b / 90%);
+      padding: 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <label>
+      <input id="dark" type="checkbox">
+      Dark mode
+    </label>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hello world</h1>
+    </section>
+
+    <p>
+      Uses <code>color-scheme: light dark</code> for simpler colour scheme setting, oklch colour space with
+      <code>linear-gradient(in oklch...</code>,
+      variables set with <code>light-dark(#000, #fff)</code>, relative colours extracted using
+      <code>hsl(from var(--color-1) h s l / 75%)</code> and
+      <code>html:has(#dark:checked)</code> to achieve light/dark switching
+      without JavaScript.
+    </p>
+    <p>
+      Inspired by <a
+        href="https://piccalil.li/blog/a-pragmatic-guide-to-modern-css-colours-part-one/?utm_source=the-index&utm_medium=newsletter">A
+        pragmatic guide to modern CSS colours - part one - Piccalilli</a> and <a
+        href="https://github.com/TymekDev/no-js-dark-mode-toggle">TymekDev/no-js-dark-mode-toggle</a>.
+    </p>
+  </main>
+</body>
+
+</html>
